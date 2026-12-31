@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catan-cli"
+version = "0.1.0"
+description = "Hexhold: a hex-island trading and building game in the terminal, with an eval bar and bots"
+requires-python = ">=3.9"
+readme = "README.md"
+dependencies = ["textual>=8"]
+
+[project.optional-dependencies]
+lab = ["numpy"]
+
+[project.scripts]
+hexhold = "hexhold.cli:main"
+
+[tool.setuptools]
+packages = ["hexhold", "hexhold.tui"]
+
+[tool.setuptools.package-data]
+"hexhold" = ["predictor.json"]
+"hexhold.tui" = ["*.tcss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

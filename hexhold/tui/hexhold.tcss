@@ -1,0 +1,44 @@
+Screen { background: #0f171b; color: #e8ecee; }
+#top, #keys { height: 1; background: #18232a; }
+#keys { dock: bottom; }
+#top, #keys, #hand, #board, #prompt, .player, #bar, #barhead, #barfoot { text-wrap: nowrap; }
+#middle { height: 1fr; }
+#gauge { width: 6; margin-right: 1; background: #0f171b; }
+#barhead, #barfoot { height: 1; width: 6; }
+#bar { height: 1fr; width: 6; }
+#sea { width: 1fr; background: #123243; align: center middle; }
+#board { width: auto; height: auto; }
+#side { width: 36; background: #141e23; margin-left: 1; }
+.player { height: 3; background: #141e23; }
+.player.turn { background: #22323a; }
+#prompt { height: 1; margin-top: 0; }
+#actions { height: 1fr; min-height: 3; background: #141e23; border: none; padding: 0; scrollbar-size-vertical: 1; text-wrap: nowrap; text-overflow: ellipsis; }
+#actions > .option-list--option-highlighted { background: #2d454f; text-style: none; }
+#actions:focus > .option-list--option-highlighted { background: #35525e; text-style: none; }
+#log { height: 1fr; min-height: 3; background: #141e23; scrollbar-size-vertical: 1; }
+#hand { height: 3; background: #141e23; }
+Table.roomy .player { margin-bottom: 1; }
+
+Dialog { align: center middle; background: #000000 55%; }
+.dialog { width: auto; max-width: 96%; height: auto; max-height: 96%; padding: 1 2; background: #18232a; border: round #f2b84b; }
+.dialog Static { width: auto; }
+.dialog.wide { width: 112; }
+.dialog.wide Static { width: 100%; }
+.result { height: auto; max-height: 24; }
+Table.roomy .result { max-height: 40; }
+.buttons { width: auto; height: 3; margin-top: 1; }
+.buttons Button { margin-right: 1; min-width: 10; }
+Button { background: #2a3c45; color: #e8ecee; border: none; height: 3; content-align: center middle; }
+Button:focus { background: #3f5a67; text-style: bold; }
+Button.-primary { background: #f2b84b; color: #0f171b; border: none; }
+Button.-primary:focus { background: #ffd27d; }
+
+#setup { padding: 1 4; }
+#title { height: 2; }
+.seat { height: 3; }
+.number { width: 5; padding-top: 1; }
+.who { width: 1fr; max-width: 70; }
+#about { height: auto; margin-top: 1; }
+* { scrollbar-color: #4a6570; scrollbar-color-hover: #f2b84b; scrollbar-color-active: #f2b84b; scrollbar-background: #18232a; scrollbar-background-hover: #18232a; scrollbar-background-active: #18232a; }
+SelectCurrent, Select:focus > SelectCurrent { background: #18232a; color: #e8ecee; }
+SelectOverlay { background: #1d2a32; }
