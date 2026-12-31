@@ -34,8 +34,8 @@ def quick(game, seat=None, rng=None, deals=DEALS):
 
 
 class Meter:
-    def __init__(self, seed=0):
-        self.rng = random.Random(seed)
+    def __init__(self, seed=0, rounds=2):
+        self.rng, self.rounds = random.Random(seed), rounds
         self.policy = Champion(1)
         self.game = self.seat = None
         self.first = self.chances = []
@@ -58,7 +58,7 @@ class Meter:
                 self.rng.shuffle(sim.deck)
             else:
                 sim = self.game.sample(self.seat, self.rng)
-            for i, x in enumerate(play_on(sim, self.policy)):
+            for i, x in enumerate(play_on(sim, self.policy, self.rounds * sim.n)):
                 self.sums[i] += x
             self.futures += 1
             weight = min(1.0, self.futures / SURE)      # slide from the first answer to the futures

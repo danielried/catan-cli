@@ -324,3 +324,23 @@ def test_a_sample_hides_what_a_player_cannot_know():
         assert len(total) + sum(e["event"] == "play" for e in g.log) == sum(DECK)
         piles.add(tuple(tuple(p.cards) for p in s.players))
     assert len(piles) > 3 and len(CARDS) == 5
+
+
+def test_a_sample_keeps_what_is_on_offer():
+    """A theft that is dealt again must not take the very card a rival is offering."""
+    g = started()
+    a, b, c, d = [(g.current + i) % 4 for i in range(4)]
+    give(g, a, 1, 0, 0, 0, 0)
+    give(g, b, 0, 1, 0, 0, 0)
+    give(g, c, 0, 0, 0, 3, 0)
+    give(g, d, 0, 1, 0, 0, 0)
+    g.thefts = [(a, c, 0, (1, 0, 0, 3, 0)), (b, c, 1, (0, 1, 0, 3, 0))]
+    main_phase(g)
+    g.apply("offer:1:wood:1:brick")
+    g.apply("accept")
+    assert g.player == d
+    for i in range(40):
+        s = g.sample(d, random.Random(i))
+        s.apply("accept")
+        s.apply(f"partner:{b}")
+        assert all(min(p.hand) >= 0 for p in s.players)

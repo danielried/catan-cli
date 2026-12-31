@@ -61,10 +61,13 @@ and its turning points.
 
 - **First answer, at once:** a small neural network, trained on simulated games, looks at income,
   cards, roads, open corners and points.
-- **Then it settles:** the rest of the round is played out again and again with new dice. `n=` under
+- **Then it settles:** the next two rounds are played out again and again with new dice. `n=` under
   the bar counts those futures.
 - **It doesn't peek:** in your own games the cards you can't see are dealt again for every future.
   It does count cards, as a careful player could: resources that rivals drew openly are known to it.
+- **How right is it?** Checked on 80 positions that were each finished 150 times, a settled chance was
+  typically 7 points off and a first answer 10. It named the same favourite as the finished games in 80%
+  of them. `python lab/accuracy.py` repeats that check.
 - "Chance to win" means: if everyone plays on like the `champion` bot.
 
 ## Bots
@@ -81,4 +84,32 @@ and its turning points.
 | `lookahead` | Plays its best ideas out before choosing. Slower |
 
 Make your own by changing weights (`greedy@mine.json`), in Python (`hexhold new-bot my_bot.py`), or in
-any language (`"cmd:node bot.js"`).
+any language (`"cmd:node bot.js"`). See [docs/BOT_API.md](docs/BOT_API.md).
+
+In a tournament every island is replayed once per seating rotation, so no bot is favoured by luck of
+the seat. With four bots an even one wins 25%. If the 95% ranges overlap, run more games.
+
+## Simplifications
+
+- Trade offers are 1 for 1, 2 for 1 or 1 for 2 of a single resource, three per turn, without counteroffers.
+- Every island is dealt at random. The 6s and 8s never touch, and the harbours keep their places.
+- The first player is random.
+
+## How it is made
+
+| File | What it does |
+| --- | --- |
+| `hexhold/board.py`, `hexhold/engine.py` | the island and the rules |
+| `hexhold/bots.py`, `hexhold/match.py` | bots and tournaments |
+| `hexhold/predict.py`, `hexhold/evalbar.py`, `hexhold/search.py` | the predictor, the eval bar and the win chances |
+| `hexhold/tui/` | the full-screen table |
+| `lab/` | training, tuning and accuracy checks (`pip install -e ".[lab]"`) |
+
+```bash
+pip install pytest && pytest
+python lab/predictor.py --games 24000     # train the predictor again
+python lab/accuracy.py                    # compare the bar with finished games
+```
+
+This is an unofficial fan project, not affiliated with or endorsed by the makers of Catan. It contains
+no artwork or rulebook text from the published game.

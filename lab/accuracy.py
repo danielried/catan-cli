@@ -1,6 +1,6 @@
 """Is the eval bar right? Compare it with games played all the way to the end.
 
-    python lab/accuracy.py --positions 80 --games 200      # about a minute on 4 cores
+    python lab/accuracy.py --positions 80 --games 150      # about 2 minutes on 4 cores
 
 Positions come from games between champions. For each one the bar is worked out as on the table,
 from the seat of the player to move, and then the game is finished many times over.
@@ -28,8 +28,8 @@ def position(seed):
 
 
 def check(job):
-    seed, games, futures = job
-    game, meter, rng, bot = position(seed), Meter(seed), random.Random(seed), Champion(1)
+    seed, games, futures, rounds = job
+    game, meter, rng, bot = position(seed), Meter(seed, rounds), random.Random(seed), Champion(1)
     seat = game.player
     first = meter.set(game, seat)
     settled = meter.refine(futures=futures)
@@ -45,12 +45,13 @@ def check(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--positions", type=int, default=80)
-    ap.add_argument("--games", type=int, default=200)
-    ap.add_argument("--futures", type=int, default=150)
+    ap.add_argument("--games", type=int, default=150)
+    ap.add_argument("--futures", type=int, default=100)
+    ap.add_argument("--rounds", type=int, default=2, help="rounds played before the prediction takes over")
     ap.add_argument("--first", type=int, default=0)
     a = ap.parse_args()
     with Pool() as pool:
-        found = list(pool.imap_unordered(check, [(a.first + s, a.games, a.futures) for s in range(a.positions)]))
+        found = list(pool.imap_unordered(check, [(a.first + s, a.games, a.futures, a.rounds) for s in range(a.positions)]))
     print(f"{len(found)} positions, each finished {a.games} times")
 
     def miss(rows, k):

@@ -194,12 +194,21 @@ class Game:
                 continue
             now = rng.choices(range(5), hand)[0]
             a, b = new.players[thief].hand, new.players[victim].hand
-            if now != was and a[was] and b[now]:
+            if now != was and a[was] > new._promised(thief, was) and b[now] > new._promised(victim, now):
                 a[was] -= 1
                 b[was] += 1
                 b[now] -= 1
                 a[now] += 1
         return new
+
+    def _promised(self, pid, r):
+        """Cards a player must hold because they are on the table in the current offer."""
+        o = self.offer
+        if o is None:
+            return 0
+        if pid == self.current:
+            return o["give_n"] if o["give"] == RESOURCES[r] else 0
+        return o["get_n"] if pid in self.willing and o["get"] == RESOURCES[r] else 0
 
     # ------------------------------------------------------------ small helpers
     def _note(self, event, player=None, **facts):
