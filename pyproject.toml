@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catan-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hexhold: a hex-island trading and building game in the terminal, with an eval bar and bots"
 requires-python = ">=3.9"
 readme = "README.md"

@@ -344,3 +344,26 @@ def test_a_sample_keeps_what_is_on_offer():
         s.apply("accept")
         s.apply(f"partner:{b}")
         assert all(min(p.hand) >= 0 for p in s.players)
+
+
+def test_a_sample_from_any_seat_can_be_played_on():
+    """Whoever is to move, no deal may leave them options they can't pay for."""
+    from hexhold.bots import Champion
+    from hexhold.search import step
+    bot, looked = Champion(1), 0
+    for seed in range(6):
+        g, rng = Game(3 + seed % 2, seed=seed), random.Random(seed)
+        while not g.over:
+            if g.thefts and g.kind in ("roll", "main", "answer", "partner", "discard"):
+                for seat in range(g.n):
+                    s = g.sample(seat, rng)
+                    if seat == g.player:
+                        assert ids(s) == ids(g)         # win chances rely on the same numbering
+                    for _ in range(3):
+                        if s.over:
+                            break
+                        s.apply(rng.randrange(len(s.options)))
+                        assert all(min(p.hand + p.cards) >= 0 for p in s.players), (seed, g.turn, g.kind, seat)
+                    looked += 1
+            step(g, bot)
+    assert looked > 1000

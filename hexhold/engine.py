@@ -199,6 +199,8 @@ class Game:
                 b[was] += 1
                 b[now] -= 1
                 a[now] += 1
+        if new.player != player:        # the one to move may hold other cards now, so ask again
+            {"main": new._ask_main, "roll": new._ask_roll, "discard": new._ask_discard}.get(new.kind, lambda: None)()
         return new
 
     def _promised(self, pid, r):
@@ -208,7 +210,7 @@ class Game:
             return 0
         if pid == self.current:
             return o["give_n"] if o["give"] == RESOURCES[r] else 0
-        return o["get_n"] if pid in self.willing and o["get"] == RESOURCES[r] else 0
+        return o["get_n"] if (pid in self.willing or pid == self.player) and o["get"] == RESOURCES[r] else 0
 
     # ------------------------------------------------------------ small helpers
     def _note(self, event, player=None, **facts):
